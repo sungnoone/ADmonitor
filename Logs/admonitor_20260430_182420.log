@@ -1,0 +1,53 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260430182420
+Username: AITEST3\sungnoone
+RunAs User: AITEST3\sungnoone
+Configuration Name: 
+Machine: AITEST3 (Microsoft Windows NT 10.0.22621.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NonInteractive -Command $ErrorActionPreference = 'Continue'; cd E:\projects\ADmonitor; & .\Invoke-ADHealthCheck.ps1 -NoMail -ServerFilter '高雄' -ErrorAction Continue 2>&1 | Select-Object -Last 30
+; $_ec = if ($null -ne $LASTEXITCODE) { $LASTEXITCODE } elseif ($?) { 0 } else { 1 }
+; (Get-Location).Path | Out-File -FilePath 'C:\Users\hl\AppData\Local\Temp\claude\claude-pwd-ps-0341' -Encoding utf8 -NoNewline
+; exit $_ec
+Process ID: 9660
+PSVersion: 5.1.22621.4249
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.22621.4249
+BuildVersion: 10.0.22621.4249
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[ADmonitor] 將掃描 1 台 DC
+[ADmonitor] 開始檢查 高雄 / DCKS5 (192.168.70.6) ...
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: hanlin.com.tw : This operation returned because the timeout period expired"
+PS>TerminatingError(New-CimSession): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: RPC 伺服器無法使用。 "
+>> TerminatingError(New-CimSession): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: RPC 伺服器無法使用。 "
+PS>TerminatingError(New-CimSession): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: RPC 伺服器無法使用。 "
+>> TerminatingError(New-CimSession): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: RPC 伺服器無法使用。 "
+PS>TerminatingError(New-PSDrive): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The network name cannot be found"
+PS>TerminatingError(New-PSDrive): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The network name cannot be found"
+PS>TerminatingError(Get-WinEvent): "The RPC server is unavailable"
+>> TerminatingError(Get-WinEvent): "The RPC server is unavailable"
+>> TerminatingError(Get-WinEvent): "The RPC server is unavailable"
+PS>TerminatingError(Get-WinEvent): "The RPC server is unavailable"
+PS>TerminatingError(Get-WinEvent): "The RPC server is unavailable"
+PS>TerminatingError(Get-WinEvent): "The RPC server is unavailable"
+PS>TerminatingError(Get-WinEvent): "The RPC server is unavailable"
+PS>TerminatingError(Get-WinEvent): "The RPC server is unavailable"
+PS>TerminatingError(Get-WinEvent): "The RPC server is unavailable"
+PS>TerminatingError(Get-WinEvent): "The RPC server is unavailable"
+PS>TerminatingError(Get-WinEvent): "The RPC server is unavailable"
+PS>TerminatingError(Get-WinEvent): "The RPC server is unavailable"
+PS>TerminatingError(Get-WinEvent): "The RPC server is unavailable"
+PS>TerminatingError(Get-WinEvent): "The RPC server is unavailable"
+PS>TerminatingError(): "ActiveDirectory module 未安裝；請先跑 Setup.ps1 自動安裝 RSAT-AD-PowerShell"
+PS>TerminatingError(): "ActiveDirectory module 未安裝；請先跑 Setup.ps1 自動安裝 RSAT-AD-PowerShell"
+[ADmonitor]   結果: CRIT
+[ADmonitor] HTML 報告: E:\projects\ADmonitor\Reports\admonitor_20260430.html
+[ADmonitor] -NoMail 旗標啟用，跳過寄信
+**********************
+Windows PowerShell transcript end
+End time: 20260430183151
+**********************

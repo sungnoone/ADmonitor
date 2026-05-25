@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($ErrorActionPreference = 'Stop'; Import-Module 'E:\\\\projects\\\\ADmonitor\\\\Modules\\\\ADHealthCheck.psm1' -Force -Verbose 4>&1 | Out-String; Get-Command -Module ADHealthCheck | Select-Object -ExpandProperty Name)",
+      "PowerShell($content = Get-Content 'E:\\\\projects\\\\ADmonitor\\\\Modules\\\\ADHealthCheck.psm1' -Raw -Encoding UTF8; $utf8Bom = New-Object System.Text.UTF8Encoding $true; [System.IO.File]::WriteAllText\\('E:\\\\projects\\\\ADmonitor\\\\Modules\\\\ADHealthCheck.psm1', $content, $utf8Bom\\); 'rewrite done'; \\(Get-Content 'E:\\\\projects\\\\ADmonitor\\\\Modules\\\\ADHealthCheck.psm1' -Encoding Byte -ReadCount 3 -TotalCount 3\\) -join ',')",
+      "PowerShell(Import-Module 'E:\\\\projects\\\\ADmonitor\\\\Modules\\\\ADHealthCheck.psm1' -Force; $r = Test-DCPorts -IP '192.0.2.123' -Ports @\\(80,443\\) -TimeoutMs 800; $r | Format-List; $r.Detail)",
+      "PowerShell($f = 'E:\\\\projects\\\\ADmonitor\\\\Invoke-ADHealthCheck.ps1'; $c = Get-Content $f -Raw -Encoding UTF8; [System.IO.File]::WriteAllText\\($f, $c, \\(New-Object System.Text.UTF8Encoding $true\\)\\); $p = Get-Command -Syntax $f -ErrorAction SilentlyContinue; \"syntax check: $\\($null -ne $p\\)\"; powershell.exe -NoProfile -Command \"& { Set-StrictMode -Off; $p = [scriptblock]::Create\\(\\(Get-Content $f -Raw\\)\\); 'parse ok' }\")",
+      "Bash(tasklist)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./Test-Configuration.ps1)",
+      "PowerShell(Get-Process powershell -ErrorAction SilentlyContinue | Where-Object { $_.StartTime -gt \\(Get-Date\\).AddMinutes\\(-10\\) -and $_.MainWindowTitle -notmatch 'admin' } | Select-Object Id, StartTime, CommandLine)",
+      "Bash(taskkill //F //IM powershell.exe)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ' *)",
+      "Bash(powershell.exe *)",
+      "Bash(xargs echo *)",
+      "Bash(python3 *)",
+      "Bash(PYTHONIOENCODING=utf-8 python3 *)",
+      "Bash(awk '{print $6,$7,$8,$9}')",
+      "Bash(ls -la /c/Users/hl/.claude/projects/e--projects-ADmonitor/memory/ 2>&1)",
+      "Read(//c/Users/hl/.claude/projects/e--projects-ADmonitor/memory//**)",
+      "Bash(powershell -NoProfile -Command \"Get-Date -Format 'yyyy-MM-dd HH:mm'\")"
+    ]
+  }
+}

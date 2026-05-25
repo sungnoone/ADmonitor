@@ -1,0 +1,10 @@
+Site,Name,Fqdn,IP,Type,Enabled
+台南新忠廠,DCXZ1,DCXZ1.hanlin.com.tw,192.168.1.6,Full,true
+台南新忠廠,DCXZ4,DCXZ4.hanlin.com.tw,192.168.1.5,Full,true
+台南新樂廠,DCLE,DCLE.hanlin.com.tw,192.168.5.5,Full,true
+中和分公司,DCTP,DCTP.hanlin.com.tw,192.168.3.5,Full,true
+中和分公司,DCTP1,DCTP1.hanlin.com.tw,192.168.3.6,Full,true
+桃園,DCTY,DCTY.hanlin.com.tw,192.168.30.6,RODC,true
+台中,DCTJ2,DCTJ2.hanlin.com.tw,192.168.40.6,RODC,true
+台中,DCTJ4,DCTJ4.hanlin.com.tw,192.168.40.5,RODC,true
+高雄,DCKS5,DCKS5.hanlin.com.tw,192.168.70.6,RODC,true

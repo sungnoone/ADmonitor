@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW"><head>
+<meta charset="UTF-8">
+<title>AD Monitor 每日健康報告</title>
+<style>
+body{font-family:"Segoe UI","Microsoft JhengHei",Arial,sans-serif;background:#f5f5f5;color:#212121;margin:0;padding:20px;font-size:14px;}
+.container{max-width:1200px;margin:0 auto;background:#fff;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,0.1);border-radius:6px;}
+h1{margin-top:0;font-size:22px;border-bottom:2px solid #1976d2;padding-bottom:8px;}
+h2{margin-top:32px;font-size:18px;color:#1976d2;}
+table{width:100%;border-collapse:collapse;margin-top:8px;}
+th{background:#1976d2;color:#fff;text-align:left;padding:8px;font-size:13px;}
+td{border-bottom:1px solid #e0e0e0;padding:6px 8px;vertical-align:top;font-size:13px;}
+tr:hover td{background:#f9f9f9;}
+.summary{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0;}
+.summary-card{flex:1;min-width:120px;padding:12px;border-radius:4px;text-align:center;color:#fff;font-weight:600;}
+details{margin-top:16px;border:1px solid #e0e0e0;border-radius:4px;}
+details summary{padding:10px;background:#fafafa;cursor:pointer;font-weight:600;}
+details[open] summary{background:#e3f2fd;}
+.detail-body{padding:12px;}
+.event-tbl td,.event-tbl th{font-size:12px;}
+pre{white-space:pre-wrap;word-break:break-all;background:#fafafa;padding:8px;border:1px solid #e0e0e0;font-size:12px;margin:4px 0;}
+.muted{color:#757575;font-size:12px;}
+</style>
+</head><body><div class="container">
+<h1>AD Monitor 每日健康報告</h1>
+<p class="muted">產生時間: 2026-04-30 18:21:17 +08:00 / 來源主機: aitest3 / 整體: <span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></p>
+<div class="summary">
+<div class='summary-card' style='background:#455a64;'>總數<br><span style='font-size:24px'>1</span></div>
+<div class='summary-card' style='background:#2e7d32;'>正常<br><span style='font-size:24px'>0</span></div>
+<div class='summary-card' style='background:#f9a825;'>警告<br><span style='font-size:24px'>1</span></div>
+<div class='summary-card' style='background:#c62828;'>嚴重<br><span style='font-size:24px'>0</span></div>
+<div class='summary-card' style='background:#9e9e9e;'>未知<br><span style='font-size:24px'>0</span></div>
+</div>
+<h2>DC 健康總覽</h2>
+<table>
+<tr><th>Site</th><th>Name</th><th>IP</th><th>Type</th><th>Ping</th><th>Ports</th><th>LDAP</th><th>Services</th><th>Disk</th><th>SYSVOL</th><th>Repl</th><th>DCDiag</th><th>整體</th></tr>
+<tr>
+<td>台南新忠廠</td>
+<td>DCXZ1</td>
+<td>192.168.1.6</td>
+<td>Full</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span class="muted">-</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></td>
+<td><span class="muted">-</span></td>
+<td><span class="muted">-</span></td>
+<td><span class="muted">-</span></td>
+<td><span class="muted">-</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></td>
+</tr>
+</table>
+<h2>異常事件明細</h2>
+<p class="muted">過去 24 小時內無 Critical/Error 事件，且 Security 觀察清單未超過閾值。</p>
+<h2>各 DC 詳細結果</h2>
+<details>
+<summary>台南新忠廠 / DCXZ1 (192.168.1.6) - Full &nbsp;<span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></summary>
+<div class="detail-body">
+<table>
+<tr><th style="width:15%">檢查項</th><th style="width:8%">狀態</th><th style="width:10%">耗時</th><th>說明</th></tr>
+<tr>
+<td>Connectivity</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>12 ms</td>
+<td>ping ok</td>
+</tr>
+<tr>
+<td>Ports</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>250 ms</td>
+<td>10/10 open</td>
+</tr>
+<tr>
+<td>Services</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></td>
+<td>800 ms</td>
+<td>DFSR not found</td>
+</tr>
+</table>
+</div></details>
+<p class="muted" style="margin-top:32px;">由 ADmonitor 自動產生 — 設定檔: <code>Config\settings.json</code></p>
+</div></body></html>
+

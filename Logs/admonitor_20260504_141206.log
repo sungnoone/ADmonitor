@@ -1,0 +1,52 @@
+﻿**********************
+Windows PowerShell 轉譯開始
+開始時間: 20260504141206
+使用者名稱: AITEST3\sungnoone
+RunAs 使用者: AITEST3\sungnoone
+設定名稱: 
+電腦: AITEST3 (Microsoft Windows NT 10.0.22621.0)
+主應用程式: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -Command cd E:\projects\ADmonitor; .\Invoke-ADHealthCheck.ps1
+處理序識別碼: 8084
+PSVersion: 5.1.22621.4249
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.22621.4249
+BuildVersion: 10.0.22621.4249
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[ADmonitor] 將掃描 9 台 DC
+[ADmonitor] 開始檢查 台南新忠廠 / DCXZ1 (192.168.1.6) ...
+警告: 初始化預設磁碟機 '找不到執行 Active Directory Web 服務的預設伺服器。' 時發生錯誤。
+[ADmonitor]   結果: WARN
+[ADmonitor] 開始檢查 台南新忠廠 / DCXZ4 (192.168.1.5) ...
+PS>終止錯誤(Get-WinEvent): "RPC 伺服器無法使用。"
+>> 終止錯誤(Get-WinEvent): "RPC 伺服器無法使用。"
+>> 終止錯誤(Get-WinEvent): "RPC 伺服器無法使用。"
+[ADmonitor]   結果: UNKNOWN
+[ADmonitor] 開始檢查 台南新樂廠 / DCXZ1 (192.168.5.5) ...
+[ADmonitor]   結果: UNKNOWN
+[ADmonitor] 開始檢查 中和分公司 / DCTP (192.168.3.5) ...
+[ADmonitor]   結果: UNKNOWN
+[ADmonitor] 開始檢查 中和分公司 / DCTP1 (192.168.3.6) ...
+[ADmonitor]   結果: UNKNOWN
+[ADmonitor] 開始檢查 桃園 / DCTY (192.168.30.6) ...
+[ADmonitor]   結果: WARN
+[ADmonitor] 開始檢查 台中 / DCTJ2 (192.168.40.6) ...
+PS>終止錯誤(Get-WinEvent): "RPC 伺服器無法使用。"
+>> 終止錯誤(Get-WinEvent): "RPC 伺服器無法使用。"
+>> 終止錯誤(Get-WinEvent): "RPC 伺服器無法使用。"
+[ADmonitor]   結果: WARN
+[ADmonitor] 開始檢查 台中 / DCTJ4 (192.168.40.5) ...
+[ADmonitor]   結果: WARN
+[ADmonitor] 開始檢查 高雄 / DCKS5 (192.168.70.6) ...
+PS>終止錯誤(Resolve-DnsName): "執行中的命令已停止，因為喜好設定變數 "ErrorActionPreference" 或一般參數設定為 Stop: hanlin.com.tw : 已逾時，因此傳回此操作。"
+[ADmonitor]   結果: CRIT
+[ADmonitor] HTML 報告: E:\projects\ADmonitor\Reports\admonitor_20260504.html
+[ADmonitor] 寄信主旨: [AD健康報告] 2026-05-04 嚴重 (0/9 OK)
+[ADmonitor] 寄信成功（嘗試 1 次）
+**********************
+Windows PowerShell 轉譯結束
+結束時間: 20260504141515
+**********************

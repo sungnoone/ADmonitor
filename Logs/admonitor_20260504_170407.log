@@ -1,0 +1,30 @@
+﻿**********************
+Windows PowerShell 轉譯開始
+開始時間: 20260504170407
+使用者名稱: AITEST3\sungnoone
+RunAs 使用者: AITEST3\sungnoone
+設定名稱: 
+電腦: AITEST3 (Microsoft Windows NT 10.0.22621.0)
+主應用程式: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -Command 
+$ErrorActionPreference = 'Continue'
+.\Invoke-ADHealthCheck.ps1 -ServerFilter 'DCTP$' -NoMail
+
+處理序識別碼: 3124
+PSVersion: 5.1.22621.4249
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.22621.4249
+BuildVersion: 10.0.22621.4249
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[ADmonitor] 將掃描 1 台 DC
+[ADmonitor] 開始檢查 中和分公司 / DCTP (192.168.3.5) ...
+[ADmonitor]   結果: UNKNOWN
+[ADmonitor] HTML 報告: E:\projects\ADmonitor\Reports\admonitor_20260504.html
+[ADmonitor] -NoMail 旗標啟用，跳過寄信
+**********************
+Windows PowerShell 轉譯結束
+結束時間: 20260504170413
+**********************

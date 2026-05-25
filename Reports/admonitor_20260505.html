@@ -1,0 +1,1002 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW"><head>
+<meta charset="UTF-8">
+<title>AD Monitor 每日健康報告</title>
+<style>
+body{font-family:"Segoe UI","Microsoft JhengHei",Arial,sans-serif;background:#f5f5f5;color:#212121;margin:0;padding:20px;font-size:14px;}
+.container{max-width:1200px;margin:0 auto;background:#fff;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,0.1);border-radius:6px;}
+h1{margin-top:0;font-size:22px;border-bottom:2px solid #1976d2;padding-bottom:8px;}
+h2{margin-top:32px;font-size:18px;color:#1976d2;}
+table{width:100%;border-collapse:collapse;margin-top:8px;}
+th{background:#1976d2;color:#fff;text-align:left;padding:8px;font-size:13px;}
+td{border-bottom:1px solid #e0e0e0;padding:6px 8px;vertical-align:top;font-size:13px;}
+tr:hover td{background:#f9f9f9;}
+.summary{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0;}
+.summary-card{flex:1;min-width:120px;padding:12px;border-radius:4px;text-align:center;color:#fff;font-weight:600;}
+details{margin-top:16px;border:1px solid #e0e0e0;border-radius:4px;}
+details summary{padding:10px;background:#fafafa;cursor:pointer;font-weight:600;}
+details[open] summary{background:#e3f2fd;}
+.detail-body{padding:12px;}
+.event-tbl td,.event-tbl th{font-size:12px;}
+pre{white-space:pre-wrap;word-break:break-all;background:#fafafa;padding:8px;border:1px solid #e0e0e0;font-size:12px;margin:4px 0;}
+.muted{color:#757575;font-size:12px;}
+</style>
+</head><body><div class="container">
+<h1>AD Monitor 每日健康報告</h1>
+<p class="muted">產生時間: 2026-05-05 16:02:24 +08:00 / 來源主機: aitest3 / 整體: <span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></p>
+<div class="summary">
+<div class='summary-card' style='background:#455a64;'>總數<br><span style='font-size:24px'>9</span></div>
+<div class='summary-card' style='background:#2e7d32;'>正常<br><span style='font-size:24px'>2</span></div>
+<div class='summary-card' style='background:#f9a825;'>警告<br><span style='font-size:24px'>6</span></div>
+<div class='summary-card' style='background:#c62828;'>嚴重<br><span style='font-size:24px'>1</span></div>
+<div class='summary-card' style='background:#9e9e9e;'>未知<br><span style='font-size:24px'>0</span></div>
+</div>
+<h2>DC 健康總覽</h2>
+<table>
+<tr><th>Site</th><th>Name</th><th>IP</th><th>Type</th><th>Ping</th><th>Ports</th><th>LDAP</th><th>Services</th><th>Disk</th><th>SYSVOL</th><th>Repl</th><th>DCDiag</th><th>整體</th></tr>
+<tr>
+<td>中和分公司</td>
+<td>DCTP</td>
+<td>192.168.3.5</td>
+<td>Full</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></td>
+</tr>
+<tr>
+<td>中和分公司</td>
+<td>DCTP1</td>
+<td>192.168.3.6</td>
+<td>Full</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+</tr>
+<tr>
+<td>台中</td>
+<td>DCTJ2</td>
+<td>192.168.40.6</td>
+<td>RODC</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></td>
+</tr>
+<tr>
+<td>台中</td>
+<td>DCTJ4</td>
+<td>192.168.40.5</td>
+<td>RODC</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></td>
+</tr>
+<tr>
+<td>台南新忠廠</td>
+<td>DCXZ1</td>
+<td>192.168.1.6</td>
+<td>Full</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></td>
+</tr>
+<tr>
+<td>台南新忠廠</td>
+<td>DCXZ4</td>
+<td>192.168.1.5</td>
+<td>Full</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+</tr>
+<tr>
+<td>台南新樂廠</td>
+<td>DCLE</td>
+<td>192.168.5.5</td>
+<td>Full</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></td>
+</tr>
+<tr>
+<td>桃園</td>
+<td>DCTY</td>
+<td>192.168.30.6</td>
+<td>RODC</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></td>
+</tr>
+<tr>
+<td>高雄</td>
+<td>DCKS5</td>
+<td>192.168.70.6</td>
+<td>RODC</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+</tr>
+</table>
+<h2>異常事件明細</h2>
+<p class="muted">過去 24 小時內無 Critical/Error 事件，且 Security 觀察清單未超過閾值。</p>
+<h2>各 DC 詳細結果</h2>
+<details>
+<summary>中和分公司 / DCTP (192.168.3.5) - Full &nbsp;<span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></summary>
+<div class="detail-body">
+<table>
+<tr><th style="width:15%">檢查項</th><th style="width:8%">狀態</th><th style="width:10%">耗時</th><th>說明</th></tr>
+<tr>
+<td>Connectivity</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>19 ms</td>
+<td>ping 192.168.3.5: 2/2 成功，平均 7ms<br><pre>{&quot;Attempts&quot;:2,&quot;IP&quot;:&quot;192.168.3.5&quot;,&quot;Errors&quot;:[],&quot;AvgRttMs&quot;:7,&quot;Success&quot;:2}</pre></td>
+</tr>
+<tr>
+<td>Ports</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>85 ms</td>
+<td>全部 10 個 port 通: 53,88,135,389,445,464,636,3268,3269,9389<br><pre>{&quot;Closed&quot;:[],&quot;Open&quot;:[53,88,135,389,445,464,636,3268,3269,9389]}</pre></td>
+</tr>
+<tr>
+<td>DNS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>10 ms</td>
+<td>DNS SOA 回應: dctp.hanlin.com.tw<br><pre>{&quot;Primary&quot;:&quot;dctp.hanlin.com.tw&quot;,&quot;Server&quot;:&quot;192.168.3.5&quot;,&quot;QueryName&quot;:&quot;hanlin.com.tw&quot;}</pre></td>
+</tr>
+<tr>
+<td>LDAP</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>36 ms</td>
+<td>LDAP bind 成功 (port 389)</td>
+</tr>
+<tr>
+<td>LDAPS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>83 ms</td>
+<td>LDAPS bind 成功 (port 636)</td>
+</tr>
+<tr>
+<td>TimeSkew</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>28 ms</td>
+<td>DC 時間 2026-05-05T08:00:12.0000000Z, 本機 2026-05-05T08:00:14.0729250Z, 差距 2s<br><pre>{&quot;SkewSec&quot;:2,&quot;LocalTime&quot;:&quot;\/Date(1777968014072)\/&quot;,&quot;WarnSec&quot;:60,&quot;CritSec&quot;:300,&quot;DcTime&quot;:&quot;\/Date(1777968012000)\/&quot;}</pre></td>
+</tr>
+<tr>
+<td>Services</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>596 ms</td>
+<td>全部 6 個服務 Running<br><pre>{&quot;Items&quot;:[{&quot;Name&quot;:&quot;NTDS&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Active Directory Domain Services&quot;},{&quot;Name&quot;:&quot;DNS&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;DNS Server&quot;},{&quot;Name&quot;:&quot;Kdc&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Kerberos Key Distribution Center&quot;},{&quot;Name&quot;:&quot;Netlogon&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Netlogon&quot;},{&quot;Name&quot;:&quot;W32Time&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Windows Time&quot;},{&quot;Name&quot;:&quot;DFSR&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;DFS Replication&quot;}],&quot;Running&quot;:[&quot;NTDS&quot;,&quot;DNS&quot;,&quot;Kdc&quot;,&quot;Netlogon&quot;,&quot;W32Time&quot;,&quot;DFS...</pre></td>
+</tr>
+<tr>
+<td>Disk</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>243 ms</td>
+<td>C: 32.67GB/61.46GB (53.2%)<br><pre>{&quot;CritPct&quot;:10,&quot;WarnPct&quot;:20,&quot;Drives&quot;:[{&quot;Drive&quot;:&quot;C:&quot;,&quot;SizeGB&quot;:61.46,&quot;FreeGB&quot;:32.67,&quot;FreePct&quot;:53.2,&quot;Status&quot;:&quot;OK&quot;}]}</pre></td>
+</tr>
+<tr>
+<td>SYSVOL</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>260 ms</td>
+<td>SYSVOL 共用可存取</td>
+</tr>
+<tr>
+<td>NETLOGON</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>166 ms</td>
+<td>NETLOGON 共用可存取</td>
+</tr>
+<tr>
+<td>ReplicationFailures</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>157 ms</td>
+<td>無複製失敗<br><pre>{&quot;Failures&quot;:[]}</pre></td>
+</tr>
+<tr>
+<td>ReplicationLag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></td>
+<td>218 ms</td>
+<td>DC=hanlin,DC=com,DC=tw&lt;-DCTP1 lag=0min; DC=hanlin,DC=com,DC=tw&lt;-DCLE lag=116min<br><pre>{&quot;WarnMinutes&quot;:60,&quot;Items&quot;:[{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCTP1&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777968009000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:0,&quot;Status&quot;:&quot;OK&quot;},{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCLE&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777961050000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:116,&quot;Status&quot;:&quot;WARN&quot;}],&quot;CritMinutes&quot;:1440}</pre></td>
+</tr>
+<tr>
+<td>DCDiag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>2621 ms</td>
+<td>DCDiag passed: Connectivity, Advertising, FsmoCheck<br><pre>{&quot;Output&quot;:&quot;目錄伺服器診斷\r\n\r\n\r\n正在執行初始安裝程式:\r\n\r\n   * 識別的 AD 樹系。 \r\n   已完成收集初始資訊。\r\n\r\n\r\n正在執行初始的必要測試\r\n\r\n   \r\n   正在測試伺服器: taipei\\DCTP\r\n\r\n      正在啟動測試: Connectivity\r\n\r\n         ......................... DCTP 通過測試 Connectivity\r\n\r\n\r\n\r\n正在執行主要測試\r\n\r\n   \r\n   正在測試伺服器: taipei\\DCTP\r\n\r\n      正在啟動測試: Advertising\r\n\r\n         ......................... DCTP 通過測試 Advertising\r\n\r\n   \r\n   \r\n   正在執行分割測試的位置 : DomainDnsZones\r\n\r\n   \r\n   正在執行分割測試的位置 : ForestDnsZones\r\n\r\n   \r\n   正在執行分割測試的位置 : Schema\r\n\r\n   \r\n   正在執行分割測試的位置 : Configuration\r\n\r\n   \r\n...</pre></td>
+</tr>
+<tr>
+<td>EventErrors</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>877 ms</td>
+<td>過去 24h 無 Critical/Error<br><pre>{&quot;PerLog&quot;:{&quot;DFS Replication&quot;:{&quot;Count&quot;:0},&quot;DNS Server&quot;:{&quot;Count&quot;:0},&quot;Directory Service&quot;:{&quot;Count&quot;:0}},&quot;Events&quot;:[]}</pre></td>
+</tr>
+</table>
+</div></details>
+<details>
+<summary>中和分公司 / DCTP1 (192.168.3.6) - Full &nbsp;<span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></summary>
+<div class="detail-body">
+<table>
+<tr><th style="width:15%">檢查項</th><th style="width:8%">狀態</th><th style="width:10%">耗時</th><th>說明</th></tr>
+<tr>
+<td>Connectivity</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>17 ms</td>
+<td>ping 192.168.3.6: 2/2 成功，平均 7ms<br><pre>{&quot;Attempts&quot;:2,&quot;IP&quot;:&quot;192.168.3.6&quot;,&quot;Errors&quot;:[],&quot;AvgRttMs&quot;:7,&quot;Success&quot;:2}</pre></td>
+</tr>
+<tr>
+<td>Ports</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>84 ms</td>
+<td>全部 10 個 port 通: 53,88,135,389,445,464,636,3268,3269,9389<br><pre>{&quot;Closed&quot;:[],&quot;Open&quot;:[53,88,135,389,445,464,636,3268,3269,9389]}</pre></td>
+</tr>
+<tr>
+<td>DNS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>8 ms</td>
+<td>DNS SOA 回應: dctp1.hanlin.com.tw<br><pre>{&quot;Primary&quot;:&quot;dctp1.hanlin.com.tw&quot;,&quot;Server&quot;:&quot;192.168.3.6&quot;,&quot;QueryName&quot;:&quot;hanlin.com.tw&quot;}</pre></td>
+</tr>
+<tr>
+<td>LDAP</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>33 ms</td>
+<td>LDAP bind 成功 (port 389)</td>
+</tr>
+<tr>
+<td>LDAPS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>78 ms</td>
+<td>LDAPS bind 成功 (port 636)</td>
+</tr>
+<tr>
+<td>TimeSkew</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>27 ms</td>
+<td>DC 時間 2026-05-05T08:00:18.0000000Z, 本機 2026-05-05T08:00:19.4700579Z, 差距 1s<br><pre>{&quot;SkewSec&quot;:1,&quot;LocalTime&quot;:&quot;\/Date(1777968019470)\/&quot;,&quot;WarnSec&quot;:60,&quot;CritSec&quot;:300,&quot;DcTime&quot;:&quot;\/Date(1777968018000)\/&quot;}</pre></td>
+</tr>
+<tr>
+<td>Services</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>617 ms</td>
+<td>全部 6 個服務 Running<br><pre>{&quot;Items&quot;:[{&quot;Name&quot;:&quot;NTDS&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Active Directory Domain Services&quot;},{&quot;Name&quot;:&quot;DNS&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;DNS Server&quot;},{&quot;Name&quot;:&quot;Kdc&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Kerberos Key Distribution Center&quot;},{&quot;Name&quot;:&quot;Netlogon&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Netlogon&quot;},{&quot;Name&quot;:&quot;W32Time&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Windows Time&quot;},{&quot;Name&quot;:&quot;DFSR&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;DFS Replication&quot;}],&quot;Running&quot;:[&quot;NTDS&quot;,&quot;DNS&quot;,&quot;Kdc&quot;,&quot;Netlogon&quot;,&quot;W32Time&quot;,&quot;DFS...</pre></td>
+</tr>
+<tr>
+<td>Disk</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>214 ms</td>
+<td>C: 33.43GB/61.46GB (54.4%)<br><pre>{&quot;CritPct&quot;:10,&quot;WarnPct&quot;:20,&quot;Drives&quot;:[{&quot;Drive&quot;:&quot;C:&quot;,&quot;SizeGB&quot;:61.46,&quot;FreeGB&quot;:33.43,&quot;FreePct&quot;:54.4,&quot;Status&quot;:&quot;OK&quot;}]}</pre></td>
+</tr>
+<tr>
+<td>SYSVOL</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>261 ms</td>
+<td>SYSVOL 共用可存取</td>
+</tr>
+<tr>
+<td>NETLOGON</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>159 ms</td>
+<td>NETLOGON 共用可存取</td>
+</tr>
+<tr>
+<td>ReplicationFailures</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>157 ms</td>
+<td>無複製失敗<br><pre>{&quot;Failures&quot;:[]}</pre></td>
+</tr>
+<tr>
+<td>ReplicationLag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>217 ms</td>
+<td>DC=hanlin,DC=com,DC=tw&lt;-DCTP lag=0min<br><pre>{&quot;WarnMinutes&quot;:60,&quot;Items&quot;:[{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCTP&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777967999000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:0,&quot;Status&quot;:&quot;OK&quot;}],&quot;CritMinutes&quot;:1440}</pre></td>
+</tr>
+<tr>
+<td>DCDiag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>2573 ms</td>
+<td>DCDiag passed: Connectivity, Advertising, FsmoCheck<br><pre>{&quot;Output&quot;:&quot;目錄伺服器診斷\r\n\r\n\r\n正在執行初始安裝程式:\r\n\r\n   * 識別的 AD 樹系。 \r\n   已完成收集初始資訊。\r\n\r\n\r\n正在執行初始的必要測試\r\n\r\n   \r\n   正在測試伺服器: taipei\\DCTP1\r\n\r\n      正在啟動測試: Connectivity\r\n\r\n         ......................... DCTP1 通過測試 Connectivity\r\n\r\n\r\n\r\n正在執行主要測試\r\n\r\n   \r\n   正在測試伺服器: taipei\\DCTP1\r\n\r\n      正在啟動測試: Advertising\r\n\r\n         ......................... DCTP1 通過測試 Advertising\r\n\r\n   \r\n   \r\n   正在執行分割測試的位置 : DomainDnsZones\r\n\r\n   \r\n   正在執行分割測試的位置 : ForestDnsZones\r\n\r\n   \r\n   正在執行分割測試的位置 : Schema\r\n\r\n   \r\n   正在執行分割測試的位置 : Configuration\r\n\r\n   ...</pre></td>
+</tr>
+<tr>
+<td>EventErrors</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>887 ms</td>
+<td>過去 24h 無 Critical/Error<br><pre>{&quot;PerLog&quot;:{&quot;DFS Replication&quot;:{&quot;Count&quot;:0},&quot;DNS Server&quot;:{&quot;Count&quot;:0},&quot;Directory Service&quot;:{&quot;Count&quot;:0}},&quot;Events&quot;:[]}</pre></td>
+</tr>
+</table>
+</div></details>
+<details>
+<summary>台中 / DCTJ2 (192.168.40.6) - RODC &nbsp;<span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></summary>
+<div class="detail-body">
+<table>
+<tr><th style="width:15%">檢查項</th><th style="width:8%">狀態</th><th style="width:10%">耗時</th><th>說明</th></tr>
+<tr>
+<td>Connectivity</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>14 ms</td>
+<td>ping 192.168.40.6: 2/2 成功，平均 6ms<br><pre>{&quot;Attempts&quot;:2,&quot;IP&quot;:&quot;192.168.40.6&quot;,&quot;Errors&quot;:[],&quot;AvgRttMs&quot;:6,&quot;Success&quot;:2}</pre></td>
+</tr>
+<tr>
+<td>Ports</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>76 ms</td>
+<td>全部 10 個 port 通: 53,88,135,389,445,464,636,3268,3269,9389<br><pre>{&quot;Closed&quot;:[],&quot;Open&quot;:[53,88,135,389,445,464,636,3268,3269,9389]}</pre></td>
+</tr>
+<tr>
+<td>DNS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>6 ms</td>
+<td>DNS SOA 回應: dcxz4.hanlin.com.tw<br><pre>{&quot;Primary&quot;:&quot;dcxz4.hanlin.com.tw&quot;,&quot;Server&quot;:&quot;192.168.40.6&quot;,&quot;QueryName&quot;:&quot;hanlin.com.tw&quot;}</pre></td>
+</tr>
+<tr>
+<td>LDAP</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>28 ms</td>
+<td>LDAP bind 成功 (port 389)</td>
+</tr>
+<tr>
+<td>LDAPS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>332 ms</td>
+<td>LDAPS bind 成功 (port 636)</td>
+</tr>
+<tr>
+<td>TimeSkew</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>22 ms</td>
+<td>DC 時間 2026-05-05T08:00:28.0000000Z, 本機 2026-05-05T08:00:29.9758186Z, 差距 2s<br><pre>{&quot;SkewSec&quot;:2,&quot;LocalTime&quot;:&quot;\/Date(1777968029975)\/&quot;,&quot;WarnSec&quot;:60,&quot;CritSec&quot;:300,&quot;DcTime&quot;:&quot;\/Date(1777968028000)\/&quot;}</pre></td>
+</tr>
+<tr>
+<td>Services</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>713 ms</td>
+<td>全部 6 個服務 Running<br><pre>{&quot;Items&quot;:[{&quot;Name&quot;:&quot;NTDS&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Active Directory Domain Services&quot;},{&quot;Name&quot;:&quot;DNS&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;DNS Server&quot;},{&quot;Name&quot;:&quot;Kdc&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Kerberos Key Distribution Center&quot;},{&quot;Name&quot;:&quot;Netlogon&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Netlogon&quot;},{&quot;Name&quot;:&quot;W32Time&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Manual&quot;,&quot;DisplayName&quot;:&quot;Windows Time&quot;},{&quot;Name&quot;:&quot;DFSR&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;DFS Replication&quot;}],&quot;Running&quot;:[&quot;NTDS&quot;,&quot;DNS&quot;,&quot;Kdc&quot;,&quot;Netlogon&quot;,&quot;W32Time&quot;,&quot;D...</pre></td>
+</tr>
+<tr>
+<td>Disk</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>186 ms</td>
+<td>C: 229.84GB/247.4GB (92.9%); D: 677.68GB/683.59GB (99.1%)<br><pre>{&quot;CritPct&quot;:10,&quot;WarnPct&quot;:20,&quot;Drives&quot;:[{&quot;Drive&quot;:&quot;C:&quot;,&quot;SizeGB&quot;:247.4,&quot;FreeGB&quot;:229.84,&quot;FreePct&quot;:92.9,&quot;Status&quot;:&quot;OK&quot;},{&quot;Drive&quot;:&quot;D:&quot;,&quot;SizeGB&quot;:683.59,&quot;FreeGB&quot;:677.68,&quot;FreePct&quot;:99.1,&quot;Status&quot;:&quot;OK&quot;}]}</pre></td>
+</tr>
+<tr>
+<td>SYSVOL</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>227 ms</td>
+<td>SYSVOL 共用可存取</td>
+</tr>
+<tr>
+<td>NETLOGON</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>135 ms</td>
+<td>NETLOGON 共用可存取</td>
+</tr>
+<tr>
+<td>ReplicationFailures</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>1199 ms</td>
+<td>無複製失敗<br><pre>{&quot;Failures&quot;:[]}</pre></td>
+</tr>
+<tr>
+<td>ReplicationLag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></td>
+<td>322 ms</td>
+<td>DC=hanlin,DC=com,DC=tw&lt;-DCXZ1 lag=111min; DC=hanlin,DC=com,DC=tw&lt;-DCTP lag=111min; DC=hanlin,DC=com,DC=tw&lt;-DCLE lag=111min<br><pre>{&quot;WarnMinutes&quot;:60,&quot;Items&quot;:[{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCXZ1&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777961360000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:111,&quot;Status&quot;:&quot;WARN&quot;},{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCTP&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777961360000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:111,&quot;Status&quot;:&quot;WARN&quot;},{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCLE&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777961360000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:111,&quot;Status&quot;:&quot;WARN&quot;}],&quot;CritMinutes&quot;:1440}</pre></td>
+</tr>
+<tr>
+<td>DCDiag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>1964 ms</td>
+<td>DCDiag passed: Connectivity, Advertising, FsmoCheck<br><pre>{&quot;Output&quot;:&quot;目錄伺服器診斷\r\n\r\n\r\n正在執行初始安裝程式:\r\n\r\n   * 識別的 AD 樹系。 \r\n   已完成收集初始資訊。\r\n\r\n\r\n正在執行初始的必要測試\r\n\r\n   \r\n   正在測試伺服器: taichung\\DCTJ2\r\n\r\n      正在啟動測試: Connectivity\r\n\r\n         ......................... DCTJ2 通過測試 Connectivity\r\n\r\n\r\n\r\n正在執行主要測試\r\n\r\n   \r\n   正在測試伺服器: taichung\\DCTJ2\r\n\r\n      正在啟動測試: Advertising\r\n\r\n         ......................... DCTJ2 通過測試 Advertising\r\n\r\n   \r\n   \r\n   正在執行分割測試的位置 : DomainDnsZones\r\n\r\n   \r\n   正在執行分割測試的位置 : ForestDnsZones\r\n\r\n   \r\n   正在執行分割測試的位置 : Schema\r\n\r\n   \r\n   正在執行分割測試的位置 : Configuration\r\n\r\...</pre></td>
+</tr>
+<tr>
+<td>EventErrors</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>63954 ms</td>
+<td>過去 24h 無 Critical/Error<br><pre>{&quot;PerLog&quot;:{&quot;DFS Replication&quot;:{&quot;Error&quot;:&quot;Get-WinEvent 子進程錯誤: RPC 伺服器無法使用。&quot;,&quot;Count&quot;:0},&quot;DNS Server&quot;:{&quot;Error&quot;:&quot;Get-WinEvent 子進程錯誤: RPC 伺服器無法使用。&quot;,&quot;Count&quot;:0},&quot;Directory Service&quot;:{&quot;Error&quot;:&quot;Get-WinEvent 子進程錯誤: RPC 伺服器無法使用。&quot;,&quot;Count&quot;:0}},&quot;Events&quot;:[]}</pre></td>
+</tr>
+</table>
+</div></details>
+<details>
+<summary>台中 / DCTJ4 (192.168.40.5) - RODC &nbsp;<span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></summary>
+<div class="detail-body">
+<table>
+<tr><th style="width:15%">檢查項</th><th style="width:8%">狀態</th><th style="width:10%">耗時</th><th>說明</th></tr>
+<tr>
+<td>Connectivity</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>25 ms</td>
+<td>ping 192.168.40.5: 2/2 成功，平均 12ms<br><pre>{&quot;Attempts&quot;:2,&quot;IP&quot;:&quot;192.168.40.5&quot;,&quot;Errors&quot;:[],&quot;AvgRttMs&quot;:12,&quot;Success&quot;:2}</pre></td>
+</tr>
+<tr>
+<td>Ports</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>95 ms</td>
+<td>全部 10 個 port 通: 53,88,135,389,445,464,636,3268,3269,9389<br><pre>{&quot;Closed&quot;:[],&quot;Open&quot;:[53,88,135,389,445,464,636,3268,3269,9389]}</pre></td>
+</tr>
+<tr>
+<td>DNS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>8 ms</td>
+<td>DNS SOA 回應: dcxz4.hanlin.com.tw<br><pre>{&quot;Primary&quot;:&quot;dcxz4.hanlin.com.tw&quot;,&quot;Server&quot;:&quot;192.168.40.5&quot;,&quot;QueryName&quot;:&quot;hanlin.com.tw&quot;}</pre></td>
+</tr>
+<tr>
+<td>LDAP</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>51 ms</td>
+<td>LDAP bind 成功 (port 389)</td>
+</tr>
+<tr>
+<td>LDAPS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>81 ms</td>
+<td>LDAPS bind 成功 (port 636)</td>
+</tr>
+<tr>
+<td>TimeSkew</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>48 ms</td>
+<td>DC 時間 2026-05-05T08:01:37.0000000Z, 本機 2026-05-05T08:01:38.9972629Z, 差距 2s<br><pre>{&quot;SkewSec&quot;:2,&quot;LocalTime&quot;:&quot;\/Date(1777968098997)\/&quot;,&quot;WarnSec&quot;:60,&quot;CritSec&quot;:300,&quot;DcTime&quot;:&quot;\/Date(1777968097000)\/&quot;}</pre></td>
+</tr>
+<tr>
+<td>Services</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>587 ms</td>
+<td>全部 6 個服務 Running<br><pre>{&quot;Items&quot;:[{&quot;Name&quot;:&quot;NTDS&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Active Directory Domain Services&quot;},{&quot;Name&quot;:&quot;DNS&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;DNS Server&quot;},{&quot;Name&quot;:&quot;Kdc&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Kerberos Key Distribution Center&quot;},{&quot;Name&quot;:&quot;Netlogon&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Netlogon&quot;},{&quot;Name&quot;:&quot;W32Time&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Windows Time&quot;},{&quot;Name&quot;:&quot;DFSR&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;DFS Replication&quot;}],&quot;Running&quot;:[&quot;NTDS&quot;,&quot;DNS&quot;,&quot;Kdc&quot;,&quot;Netlogon&quot;,&quot;W32Time&quot;,&quot;DFS...</pre></td>
+</tr>
+<tr>
+<td>Disk</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>332 ms</td>
+<td>C: 257.74GB/280.92GB (91.7%); D: 189.26GB/195.31GB (96.9%)<br><pre>{&quot;CritPct&quot;:10,&quot;WarnPct&quot;:20,&quot;Drives&quot;:[{&quot;Drive&quot;:&quot;C:&quot;,&quot;SizeGB&quot;:280.92,&quot;FreeGB&quot;:257.74,&quot;FreePct&quot;:91.7,&quot;Status&quot;:&quot;OK&quot;},{&quot;Drive&quot;:&quot;D:&quot;,&quot;SizeGB&quot;:195.31,&quot;FreeGB&quot;:189.26,&quot;FreePct&quot;:96.9,&quot;Status&quot;:&quot;OK&quot;}]}</pre></td>
+</tr>
+<tr>
+<td>SYSVOL</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>341 ms</td>
+<td>SYSVOL 共用可存取</td>
+</tr>
+<tr>
+<td>NETLOGON</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>179 ms</td>
+<td>NETLOGON 共用可存取</td>
+</tr>
+<tr>
+<td>ReplicationFailures</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>515 ms</td>
+<td>無複製失敗<br><pre>{&quot;Failures&quot;:[]}</pre></td>
+</tr>
+<tr>
+<td>ReplicationLag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></td>
+<td>453 ms</td>
+<td>DC=hanlin,DC=com,DC=tw&lt;-DCTP lag=114min; DC=hanlin,DC=com,DC=tw&lt;-DCLE lag=114min; DC=hanlin,DC=com,DC=tw&lt;-DCXZ1 lag=114min<br><pre>{&quot;WarnMinutes&quot;:60,&quot;Items&quot;:[{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCTP&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777961283000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:114,&quot;Status&quot;:&quot;WARN&quot;},{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCLE&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777961283000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:114,&quot;Status&quot;:&quot;WARN&quot;},{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCXZ1&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777961283000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:114,&quot;Status&quot;:&quot;WARN&quot;}],&quot;CritMinutes&quot;:1440}</pre></td>
+</tr>
+<tr>
+<td>DCDiag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>2274 ms</td>
+<td>DCDiag passed: Connectivity, Advertising, FsmoCheck<br><pre>{&quot;Output&quot;:&quot;目錄伺服器診斷\r\n\r\n\r\n正在執行初始安裝程式:\r\n\r\n   * 識別的 AD 樹系。 \r\n   已完成收集初始資訊。\r\n\r\n\r\n正在執行初始的必要測試\r\n\r\n   \r\n   正在測試伺服器: taichung\\DCTJ4\r\n\r\n      正在啟動測試: Connectivity\r\n\r\n         ......................... DCTJ4 通過測試 Connectivity\r\n\r\n\r\n\r\n正在執行主要測試\r\n\r\n   \r\n   正在測試伺服器: taichung\\DCTJ4\r\n\r\n      正在啟動測試: Advertising\r\n\r\n         ......................... DCTJ4 通過測試 Advertising\r\n\r\n   \r\n   \r\n   正在執行分割測試的位置 : DomainDnsZones\r\n\r\n   \r\n   正在執行分割測試的位置 : ForestDnsZones\r\n\r\n   \r\n   正在執行分割測試的位置 : Schema\r\n\r\n   \r\n   正在執行分割測試的位置 : Configuration\r\n\r\...</pre></td>
+</tr>
+<tr>
+<td>EventErrors</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>1089 ms</td>
+<td>過去 24h 無 Critical/Error<br><pre>{&quot;PerLog&quot;:{&quot;DFS Replication&quot;:{&quot;Count&quot;:0},&quot;DNS Server&quot;:{&quot;Count&quot;:0},&quot;Directory Service&quot;:{&quot;Count&quot;:0}},&quot;Events&quot;:[]}</pre></td>
+</tr>
+</table>
+</div></details>
+<details>
+<summary>台南新忠廠 / DCXZ1 (192.168.1.6) - Full &nbsp;<span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></summary>
+<div class="detail-body">
+<table>
+<tr><th style="width:15%">檢查項</th><th style="width:8%">狀態</th><th style="width:10%">耗時</th><th>說明</th></tr>
+<tr>
+<td>Connectivity</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>38 ms</td>
+<td>ping 192.168.1.6: 2/2 成功，平均 0ms<br><pre>{&quot;Attempts&quot;:2,&quot;IP&quot;:&quot;192.168.1.6&quot;,&quot;Errors&quot;:[],&quot;AvgRttMs&quot;:0,&quot;Success&quot;:2}</pre></td>
+</tr>
+<tr>
+<td>Ports</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>32 ms</td>
+<td>全部 10 個 port 通: 53,88,135,389,445,464,636,3268,3269,9389<br><pre>{&quot;Closed&quot;:[],&quot;Open&quot;:[53,88,135,389,445,464,636,3268,3269,9389]}</pre></td>
+</tr>
+<tr>
+<td>DNS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>212 ms</td>
+<td>DNS SOA 回應: dcxz1.hanlin.com.tw<br><pre>{&quot;Primary&quot;:&quot;dcxz1.hanlin.com.tw&quot;,&quot;Server&quot;:&quot;192.168.1.6&quot;,&quot;QueryName&quot;:&quot;hanlin.com.tw&quot;}</pre></td>
+</tr>
+<tr>
+<td>LDAP</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>63 ms</td>
+<td>LDAP bind 成功 (port 389)</td>
+</tr>
+<tr>
+<td>LDAPS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>58 ms</td>
+<td>LDAPS bind 成功 (port 636)</td>
+</tr>
+<tr>
+<td>TimeSkew</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>44 ms</td>
+<td>DC 時間 2026-05-05T07:59:04.0000000Z, 本機 2026-05-05T07:59:05.5636239Z, 差距 2s<br><pre>{&quot;SkewSec&quot;:2,&quot;LocalTime&quot;:&quot;\/Date(1777967945563)\/&quot;,&quot;WarnSec&quot;:60,&quot;CritSec&quot;:300,&quot;DcTime&quot;:&quot;\/Date(1777967944000)\/&quot;}</pre></td>
+</tr>
+<tr>
+<td>Services</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>389 ms</td>
+<td>全部 6 個服務 Running<br><pre>{&quot;Items&quot;:[{&quot;Name&quot;:&quot;NTDS&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Active Directory Domain Services&quot;},{&quot;Name&quot;:&quot;DNS&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;DNS Server&quot;},{&quot;Name&quot;:&quot;Kdc&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Kerberos Key Distribution Center&quot;},{&quot;Name&quot;:&quot;Netlogon&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Netlogon&quot;},{&quot;Name&quot;:&quot;W32Time&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Windows Time&quot;},{&quot;Name&quot;:&quot;DFSR&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;DFS Replication&quot;}],&quot;Running&quot;:[&quot;NTDS&quot;,&quot;DNS&quot;,&quot;Kdc&quot;,&quot;Netlogon&quot;,&quot;W32Time&quot;,&quot;DFS...</pre></td>
+</tr>
+<tr>
+<td>Disk</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>63 ms</td>
+<td>C: 40.31GB/61.29GB (65.8%)<br><pre>{&quot;CritPct&quot;:10,&quot;WarnPct&quot;:20,&quot;Drives&quot;:[{&quot;Drive&quot;:&quot;C:&quot;,&quot;SizeGB&quot;:61.29,&quot;FreeGB&quot;:40.31,&quot;FreePct&quot;:65.8,&quot;Status&quot;:&quot;OK&quot;}]}</pre></td>
+</tr>
+<tr>
+<td>SYSVOL</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>79 ms</td>
+<td>SYSVOL 共用可存取</td>
+</tr>
+<tr>
+<td>NETLOGON</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>27 ms</td>
+<td>NETLOGON 共用可存取</td>
+</tr>
+<tr>
+<td>ReplicationFailures</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>271 ms</td>
+<td>無複製失敗<br><pre>{&quot;Failures&quot;:[]}</pre></td>
+</tr>
+<tr>
+<td>ReplicationLag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></td>
+<td>265 ms</td>
+<td>DC=hanlin,DC=com,DC=tw&lt;-DCXZ4 lag=0min; DC=hanlin,DC=com,DC=tw&lt;-DCLE lag=106min<br><pre>{&quot;WarnMinutes&quot;:60,&quot;Items&quot;:[{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCXZ4&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777967929000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:0,&quot;Status&quot;:&quot;OK&quot;},{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCLE&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777961561000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:106,&quot;Status&quot;:&quot;WARN&quot;}],&quot;CritMinutes&quot;:1440}</pre></td>
+</tr>
+<tr>
+<td>DCDiag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>174 ms</td>
+<td>DCDiag passed: Connectivity, Advertising, FsmoCheck<br><pre>{&quot;Output&quot;:&quot;目錄伺服器診斷\r\n\r\n\r\n正在執行初始安裝程式:\r\n\r\n   * 識別的 AD 樹系。 \r\n   已完成收集初始資訊。\r\n\r\n\r\n正在執行初始的必要測試\r\n\r\n   \r\n   正在測試伺服器: Default-First-Site-Name\\DCXZ1\r\n\r\n      正在啟動測試: Connectivity\r\n\r\n         ......................... DCXZ1 通過測試 Connectivity\r\n\r\n\r\n\r\n正在執行主要測試\r\n\r\n   \r\n   正在測試伺服器: Default-First-Site-Name\\DCXZ1\r\n\r\n      正在啟動測試: Advertising\r\n\r\n         ......................... DCXZ1 通過測試 Advertising\r\n\r\n   \r\n   \r\n   正在執行分割測試的位置 : DomainDnsZones\r\n\r\n   \r\n   正在執行分割測試的位置 : ForestDnsZones\r\n\r\n   \r\n   正在執行分割測試的位置 : Schema\r\n\r\n   \r\n   正在執行...</pre></td>
+</tr>
+<tr>
+<td>EventErrors</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>827 ms</td>
+<td>過去 24h 無 Critical/Error<br><pre>{&quot;PerLog&quot;:{&quot;DFS Replication&quot;:{&quot;Count&quot;:0},&quot;DNS Server&quot;:{&quot;Count&quot;:0},&quot;Directory Service&quot;:{&quot;Count&quot;:0}},&quot;Events&quot;:[]}</pre></td>
+</tr>
+</table>
+</div></details>
+<details>
+<summary>台南新忠廠 / DCXZ4 (192.168.1.5) - Full &nbsp;<span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></summary>
+<div class="detail-body">
+<table>
+<tr><th style="width:15%">檢查項</th><th style="width:8%">狀態</th><th style="width:10%">耗時</th><th>說明</th></tr>
+<tr>
+<td>Connectivity</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>5 ms</td>
+<td>ping 192.168.1.5: 2/2 成功，平均 0ms<br><pre>{&quot;Attempts&quot;:2,&quot;IP&quot;:&quot;192.168.1.5&quot;,&quot;Errors&quot;:[],&quot;AvgRttMs&quot;:0,&quot;Success&quot;:2}</pre></td>
+</tr>
+<tr>
+<td>Ports</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>13 ms</td>
+<td>全部 10 個 port 通: 53,88,135,389,445,464,636,3268,3269,9389<br><pre>{&quot;Closed&quot;:[],&quot;Open&quot;:[53,88,135,389,445,464,636,3268,3269,9389]}</pre></td>
+</tr>
+<tr>
+<td>DNS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>1 ms</td>
+<td>DNS SOA 回應: dcxz4.hanlin.com.tw<br><pre>{&quot;Primary&quot;:&quot;dcxz4.hanlin.com.tw&quot;,&quot;Server&quot;:&quot;192.168.1.5&quot;,&quot;QueryName&quot;:&quot;hanlin.com.tw&quot;}</pre></td>
+</tr>
+<tr>
+<td>LDAP</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>15 ms</td>
+<td>LDAP bind 成功 (port 389)</td>
+</tr>
+<tr>
+<td>LDAPS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>52 ms</td>
+<td>LDAPS bind 成功 (port 636)</td>
+</tr>
+<tr>
+<td>TimeSkew</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>8 ms</td>
+<td>DC 時間 2026-05-05T07:59:06.0000000Z, 本機 2026-05-05T07:59:07.8180003Z, 差距 2s<br><pre>{&quot;SkewSec&quot;:2,&quot;LocalTime&quot;:&quot;\/Date(1777967947818)\/&quot;,&quot;WarnSec&quot;:60,&quot;CritSec&quot;:300,&quot;DcTime&quot;:&quot;\/Date(1777967946000)\/&quot;}</pre></td>
+</tr>
+<tr>
+<td>Services</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>444 ms</td>
+<td>全部 6 個服務 Running<br><pre>{&quot;Items&quot;:[{&quot;Name&quot;:&quot;NTDS&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Active Directory Domain Services&quot;},{&quot;Name&quot;:&quot;DNS&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;DNS Server&quot;},{&quot;Name&quot;:&quot;Kdc&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Kerberos Key Distribution Center&quot;},{&quot;Name&quot;:&quot;Netlogon&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Netlogon&quot;},{&quot;Name&quot;:&quot;W32Time&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Windows Time&quot;},{&quot;Name&quot;:&quot;DFSR&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;DFS Replication&quot;}],&quot;Running&quot;:[&quot;NTDS&quot;,&quot;DNS&quot;,&quot;Kdc&quot;,&quot;Netlogon&quot;,&quot;W32Time&quot;,&quot;DFS...</pre></td>
+</tr>
+<tr>
+<td>Disk</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>26 ms</td>
+<td>C: 23.3GB/59.4GB (39.2%)<br><pre>{&quot;CritPct&quot;:10,&quot;WarnPct&quot;:20,&quot;Drives&quot;:[{&quot;Drive&quot;:&quot;C:&quot;,&quot;SizeGB&quot;:59.4,&quot;FreeGB&quot;:23.3,&quot;FreePct&quot;:39.2,&quot;Status&quot;:&quot;OK&quot;}]}</pre></td>
+</tr>
+<tr>
+<td>SYSVOL</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>33 ms</td>
+<td>SYSVOL 共用可存取</td>
+</tr>
+<tr>
+<td>NETLOGON</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>10 ms</td>
+<td>NETLOGON 共用可存取</td>
+</tr>
+<tr>
+<td>ReplicationFailures</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>46 ms</td>
+<td>無複製失敗<br><pre>{&quot;Failures&quot;:[]}</pre></td>
+</tr>
+<tr>
+<td>ReplicationLag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>47 ms</td>
+<td>DC=hanlin,DC=com,DC=tw&lt;-DCXZ1 lag=0min<br><pre>{&quot;WarnMinutes&quot;:60,&quot;Items&quot;:[{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCXZ1&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777967944000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:0,&quot;Status&quot;:&quot;OK&quot;}],&quot;CritMinutes&quot;:1440}</pre></td>
+</tr>
+<tr>
+<td>DCDiag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>348 ms</td>
+<td>DCDiag passed: Connectivity, Advertising, FsmoCheck<br><pre>{&quot;Output&quot;:&quot;目錄伺服器診斷\r\n\r\n\r\n正在執行初始安裝程式:\r\n\r\n   * 識別的 AD 樹系。 \r\n   已完成收集初始資訊。\r\n\r\n\r\n正在執行初始的必要測試\r\n\r\n   \r\n   正在測試伺服器: Default-First-Site-Name\\DCXZ4\r\n\r\n      正在啟動測試: Connectivity\r\n\r\n         ......................... DCXZ4 通過測試 Connectivity\r\n\r\n\r\n\r\n正在執行主要測試\r\n\r\n   \r\n   正在測試伺服器: Default-First-Site-Name\\DCXZ4\r\n\r\n      正在啟動測試: Advertising\r\n\r\n         ......................... DCXZ4 通過測試 Advertising\r\n\r\n   \r\n   \r\n   正在執行分割測試的位置 : DomainDnsZones\r\n\r\n   \r\n   正在執行分割測試的位置 : ForestDnsZones\r\n\r\n   \r\n   正在執行分割測試的位置 : Schema\r\n\r\n   \r\n   正在執行...</pre></td>
+</tr>
+<tr>
+<td>EventErrors</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>63658 ms</td>
+<td>過去 24h 無 Critical/Error<br><pre>{&quot;PerLog&quot;:{&quot;DFS Replication&quot;:{&quot;Error&quot;:&quot;Get-WinEvent 子進程錯誤: RPC 伺服器無法使用。&quot;,&quot;Count&quot;:0},&quot;DNS Server&quot;:{&quot;Error&quot;:&quot;Get-WinEvent 子進程錯誤: RPC 伺服器無法使用。&quot;,&quot;Count&quot;:0},&quot;Directory Service&quot;:{&quot;Error&quot;:&quot;Get-WinEvent 子進程錯誤: RPC 伺服器無法使用。&quot;,&quot;Count&quot;:0}},&quot;Events&quot;:[]}</pre></td>
+</tr>
+</table>
+</div></details>
+<details>
+<summary>台南新樂廠 / DCLE (192.168.5.5) - Full &nbsp;<span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></summary>
+<div class="detail-body">
+<table>
+<tr><th style="width:15%">檢查項</th><th style="width:8%">狀態</th><th style="width:10%">耗時</th><th>說明</th></tr>
+<tr>
+<td>Connectivity</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>7 ms</td>
+<td>ping 192.168.5.5: 2/2 成功，平均 0ms<br><pre>{&quot;Attempts&quot;:2,&quot;IP&quot;:&quot;192.168.5.5&quot;,&quot;Errors&quot;:[],&quot;AvgRttMs&quot;:0,&quot;Success&quot;:2}</pre></td>
+</tr>
+<tr>
+<td>Ports</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>13 ms</td>
+<td>全部 10 個 port 通: 53,88,135,389,445,464,636,3268,3269,9389<br><pre>{&quot;Closed&quot;:[],&quot;Open&quot;:[53,88,135,389,445,464,636,3268,3269,9389]}</pre></td>
+</tr>
+<tr>
+<td>DNS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>1 ms</td>
+<td>DNS SOA 回應: dcle.hanlin.com.tw<br><pre>{&quot;Primary&quot;:&quot;dcle.hanlin.com.tw&quot;,&quot;Server&quot;:&quot;192.168.5.5&quot;,&quot;QueryName&quot;:&quot;hanlin.com.tw&quot;}</pre></td>
+</tr>
+<tr>
+<td>LDAP</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>14 ms</td>
+<td>LDAP bind 成功 (port 389)</td>
+</tr>
+<tr>
+<td>LDAPS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>15 ms</td>
+<td>LDAPS bind 成功 (port 636)</td>
+</tr>
+<tr>
+<td>TimeSkew</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>12 ms</td>
+<td>DC 時間 2026-05-05T08:00:11.0000000Z, 本機 2026-05-05T08:00:12.5080147Z, 差距 2s<br><pre>{&quot;SkewSec&quot;:2,&quot;LocalTime&quot;:&quot;\/Date(1777968012508)\/&quot;,&quot;WarnSec&quot;:60,&quot;CritSec&quot;:300,&quot;DcTime&quot;:&quot;\/Date(1777968011000)\/&quot;}</pre></td>
+</tr>
+<tr>
+<td>Services</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>123 ms</td>
+<td>全部 6 個服務 Running<br><pre>{&quot;Items&quot;:[{&quot;Name&quot;:&quot;NTDS&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Active Directory Domain Services&quot;},{&quot;Name&quot;:&quot;DNS&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;DNS Server&quot;},{&quot;Name&quot;:&quot;Kdc&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Kerberos Key Distribution Center&quot;},{&quot;Name&quot;:&quot;Netlogon&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Netlogon&quot;},{&quot;Name&quot;:&quot;W32Time&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Windows Time&quot;},{&quot;Name&quot;:&quot;DFSR&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;DFS Replication&quot;}],&quot;Running&quot;:[&quot;NTDS&quot;,&quot;DNS&quot;,&quot;Kdc&quot;,&quot;Netlogon&quot;,&quot;W32Time&quot;,&quot;DFS...</pre></td>
+</tr>
+<tr>
+<td>Disk</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>23 ms</td>
+<td>C: 23.25GB/44.66GB (52.1%)<br><pre>{&quot;CritPct&quot;:10,&quot;WarnPct&quot;:20,&quot;Drives&quot;:[{&quot;Drive&quot;:&quot;C:&quot;,&quot;SizeGB&quot;:44.66,&quot;FreeGB&quot;:23.25,&quot;FreePct&quot;:52.1,&quot;Status&quot;:&quot;OK&quot;}]}</pre></td>
+</tr>
+<tr>
+<td>SYSVOL</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>52 ms</td>
+<td>SYSVOL 共用可存取</td>
+</tr>
+<tr>
+<td>NETLOGON</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>18 ms</td>
+<td>NETLOGON 共用可存取</td>
+</tr>
+<tr>
+<td>ReplicationFailures</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>34 ms</td>
+<td>無複製失敗<br><pre>{&quot;Failures&quot;:[]}</pre></td>
+</tr>
+<tr>
+<td>ReplicationLag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></td>
+<td>39 ms</td>
+<td>DC=hanlin,DC=com,DC=tw&lt;-DCXZ1 lag=120min; DC=hanlin,DC=com,DC=tw&lt;-DCTP lag=120min<br><pre>{&quot;WarnMinutes&quot;:60,&quot;Items&quot;:[{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCXZ1&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777960809000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:120,&quot;Status&quot;:&quot;WARN&quot;},{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCTP&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777960809000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:120,&quot;Status&quot;:&quot;WARN&quot;}],&quot;CritMinutes&quot;:1440}</pre></td>
+</tr>
+<tr>
+<td>DCDiag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>388 ms</td>
+<td>DCDiag passed: Connectivity, Advertising, FsmoCheck<br><pre>{&quot;Output&quot;:&quot;目錄伺服器診斷\r\n\r\n\r\n正在執行初始安裝程式:\r\n\r\n   * 識別的 AD 樹系。 \r\n   已完成收集初始資訊。\r\n\r\n\r\n正在執行初始的必要測試\r\n\r\n   \r\n   正在測試伺服器: shilo\\DCLE\r\n\r\n      正在啟動測試: Connectivity\r\n\r\n         ......................... DCLE 通過測試 Connectivity\r\n\r\n\r\n\r\n正在執行主要測試\r\n\r\n   \r\n   正在測試伺服器: shilo\\DCLE\r\n\r\n      正在啟動測試: Advertising\r\n\r\n         ......................... DCLE 通過測試 Advertising\r\n\r\n   \r\n   \r\n   正在執行分割測試的位置 : DomainDnsZones\r\n\r\n   \r\n   正在執行分割測試的位置 : ForestDnsZones\r\n\r\n   \r\n   正在執行分割測試的位置 : Schema\r\n\r\n   \r\n   正在執行分割測試的位置 : Configuration\r\n\r\n   \r\n  ...</pre></td>
+</tr>
+<tr>
+<td>EventErrors</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>574 ms</td>
+<td>過去 24h 無 Critical/Error<br><pre>{&quot;PerLog&quot;:{&quot;DFS Replication&quot;:{&quot;Count&quot;:0},&quot;DNS Server&quot;:{&quot;Count&quot;:0},&quot;Directory Service&quot;:{&quot;Count&quot;:0}},&quot;Events&quot;:[]}</pre></td>
+</tr>
+</table>
+</div></details>
+<details>
+<summary>桃園 / DCTY (192.168.30.6) - RODC &nbsp;<span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></summary>
+<div class="detail-body">
+<table>
+<tr><th style="width:15%">檢查項</th><th style="width:8%">狀態</th><th style="width:10%">耗時</th><th>說明</th></tr>
+<tr>
+<td>Connectivity</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>21 ms</td>
+<td>ping 192.168.30.6: 2/2 成功，平均 10ms<br><pre>{&quot;Attempts&quot;:2,&quot;IP&quot;:&quot;192.168.30.6&quot;,&quot;Errors&quot;:[],&quot;AvgRttMs&quot;:10,&quot;Success&quot;:2}</pre></td>
+</tr>
+<tr>
+<td>Ports</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>96 ms</td>
+<td>全部 10 個 port 通: 53,88,135,389,445,464,636,3268,3269,9389<br><pre>{&quot;Closed&quot;:[],&quot;Open&quot;:[53,88,135,389,445,464,636,3268,3269,9389]}</pre></td>
+</tr>
+<tr>
+<td>DNS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>10 ms</td>
+<td>DNS SOA 回應: dcxz4.hanlin.com.tw<br><pre>{&quot;Primary&quot;:&quot;dcxz4.hanlin.com.tw&quot;,&quot;Server&quot;:&quot;192.168.30.6&quot;,&quot;QueryName&quot;:&quot;hanlin.com.tw&quot;}</pre></td>
+</tr>
+<tr>
+<td>LDAP</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>38 ms</td>
+<td>LDAP bind 成功 (port 389)</td>
+</tr>
+<tr>
+<td>LDAPS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>95 ms</td>
+<td>LDAPS bind 成功 (port 636)</td>
+</tr>
+<tr>
+<td>TimeSkew</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>30 ms</td>
+<td>DC 時間 2026-05-05T08:00:24.0000000Z, 本機 2026-05-05T08:00:24.8587103Z, 差距 1s<br><pre>{&quot;SkewSec&quot;:1,&quot;LocalTime&quot;:&quot;\/Date(1777968024858)\/&quot;,&quot;WarnSec&quot;:60,&quot;CritSec&quot;:300,&quot;DcTime&quot;:&quot;\/Date(1777968024000)\/&quot;}</pre></td>
+</tr>
+<tr>
+<td>Services</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>529 ms</td>
+<td>全部 6 個服務 Running<br><pre>{&quot;Items&quot;:[{&quot;Name&quot;:&quot;NTDS&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Active Directory Domain Services&quot;},{&quot;Name&quot;:&quot;DNS&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;DNS Server&quot;},{&quot;Name&quot;:&quot;Kdc&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Kerberos Key Distribution Center&quot;},{&quot;Name&quot;:&quot;Netlogon&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Netlogon&quot;},{&quot;Name&quot;:&quot;W32Time&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;Windows Time&quot;},{&quot;Name&quot;:&quot;DFSR&quot;,&quot;State&quot;:&quot;Running&quot;,&quot;StartMode&quot;:&quot;Auto&quot;,&quot;DisplayName&quot;:&quot;DFS Replication&quot;}],&quot;Running&quot;:[&quot;NTDS&quot;,&quot;DNS&quot;,&quot;Kdc&quot;,&quot;Netlogon&quot;,&quot;W32Time&quot;,&quot;DFS...</pre></td>
+</tr>
+<tr>
+<td>Disk</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>314 ms</td>
+<td>C: 257.24GB/281.03GB (91.5%); D: 185.72GB/195.31GB (95.1%)<br><pre>{&quot;CritPct&quot;:10,&quot;WarnPct&quot;:20,&quot;Drives&quot;:[{&quot;Drive&quot;:&quot;C:&quot;,&quot;SizeGB&quot;:281.03,&quot;FreeGB&quot;:257.24,&quot;FreePct&quot;:91.5,&quot;Status&quot;:&quot;OK&quot;},{&quot;Drive&quot;:&quot;D:&quot;,&quot;SizeGB&quot;:195.31,&quot;FreeGB&quot;:185.72,&quot;FreePct&quot;:95.1,&quot;Status&quot;:&quot;OK&quot;}]}</pre></td>
+</tr>
+<tr>
+<td>SYSVOL</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>299 ms</td>
+<td>SYSVOL 共用可存取</td>
+</tr>
+<tr>
+<td>NETLOGON</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>185 ms</td>
+<td>NETLOGON 共用可存取</td>
+</tr>
+<tr>
+<td>ReplicationFailures</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>528 ms</td>
+<td>無複製失敗<br><pre>{&quot;Failures&quot;:[]}</pre></td>
+</tr>
+<tr>
+<td>ReplicationLag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#f9a825;color:#fff;font-weight:600;font-size:12px;">警告</span></td>
+<td>386 ms</td>
+<td>DC=hanlin,DC=com,DC=tw&lt;-DCTP lag=112min; DC=hanlin,DC=com,DC=tw&lt;-DCLE lag=112min; DC=hanlin,DC=com,DC=tw&lt;-DCXZ1 lag=112min<br><pre>{&quot;WarnMinutes&quot;:60,&quot;Items&quot;:[{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCTP&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777961282000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:112,&quot;Status&quot;:&quot;WARN&quot;},{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCLE&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777961282000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:112,&quot;Status&quot;:&quot;WARN&quot;},{&quot;Partition&quot;:&quot;DC=hanlin,DC=com,DC=tw&quot;,&quot;Partner&quot;:&quot;DCXZ1&quot;,&quot;LastReplSuccess&quot;:&quot;\/Date(1777961281000)\/&quot;,&quot;LastReplResultCode&quot;:0,&quot;LagMinutes&quot;:112,&quot;Status&quot;:&quot;WARN&quot;}],&quot;CritMinutes&quot;:1440}</pre></td>
+</tr>
+<tr>
+<td>DCDiag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>1397 ms</td>
+<td>DCDiag passed: Connectivity, Advertising, FsmoCheck<br><pre>{&quot;Output&quot;:&quot;目錄伺服器診斷\r\n\r\n\r\n正在執行初始安裝程式:\r\n\r\n   * 識別的 AD 樹系。 \r\n   已完成收集初始資訊。\r\n\r\n\r\n正在執行初始的必要測試\r\n\r\n   \r\n   正在測試伺服器: taoyuan\\DCTY\r\n\r\n      正在啟動測試: Connectivity\r\n\r\n         ......................... DCTY 通過測試 Connectivity\r\n\r\n\r\n\r\n正在執行主要測試\r\n\r\n   \r\n   正在測試伺服器: taoyuan\\DCTY\r\n\r\n      正在啟動測試: Advertising\r\n\r\n         ......................... DCTY 通過測試 Advertising\r\n\r\n   \r\n   \r\n   正在執行分割測試的位置 : DomainDnsZones\r\n\r\n   \r\n   正在執行分割測試的位置 : ForestDnsZones\r\n\r\n   \r\n   正在執行分割測試的位置 : Schema\r\n\r\n   \r\n   正在執行分割測試的位置 : Configuration\r\n\r\n   \r...</pre></td>
+</tr>
+<tr>
+<td>EventErrors</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#2e7d32;color:#fff;font-weight:600;font-size:12px;">正常</span></td>
+<td>988 ms</td>
+<td>過去 24h 無 Critical/Error<br><pre>{&quot;PerLog&quot;:{&quot;DFS Replication&quot;:{&quot;Count&quot;:0},&quot;DNS Server&quot;:{&quot;Count&quot;:0},&quot;Directory Service&quot;:{&quot;Count&quot;:0}},&quot;Events&quot;:[]}</pre></td>
+</tr>
+</table>
+</div></details>
+<details>
+<summary>高雄 / DCKS5 (192.168.70.6) - RODC &nbsp;<span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></summary>
+<div class="detail-body">
+<table>
+<tr><th style="width:15%">檢查項</th><th style="width:8%">狀態</th><th style="width:10%">耗時</th><th>說明</th></tr>
+<tr>
+<td>Connectivity</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td>2612 ms</td>
+<td>ping 192.168.70.6 全部失敗: TimedOut; TimedOut<br><pre>{&quot;Attempts&quot;:2,&quot;IP&quot;:&quot;192.168.70.6&quot;,&quot;Errors&quot;:[&quot;TimedOut&quot;,&quot;TimedOut&quot;],&quot;Success&quot;:0}</pre></td>
+</tr>
+<tr>
+<td>Ports</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td>30085 ms</td>
+<td>關鍵 port 不通 (10): 53,88,135,389,445,464,636,3268,3269,9389<br><pre>{&quot;Closed&quot;:[53,88,135,389,445,464,636,3268,3269,9389],&quot;Open&quot;:[]}</pre></td>
+</tr>
+<tr>
+<td>DNS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td>7021 ms</td>
+<td>DNS 查詢失敗: hanlin.com.tw : 已逾時，因此傳回此操作。</td>
+</tr>
+<tr>
+<td>LDAP</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td>0 ms</td>
+<td>ping 不通，跳過遠端認證類檢查</td>
+</tr>
+<tr>
+<td>LDAPS</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td>0 ms</td>
+<td>ping 不通，跳過遠端認證類檢查</td>
+</tr>
+<tr>
+<td>TimeSkew</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td>0 ms</td>
+<td>ping 不通，跳過遠端認證類檢查</td>
+</tr>
+<tr>
+<td>Services</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td>0 ms</td>
+<td>ping 不通，跳過遠端認證類檢查</td>
+</tr>
+<tr>
+<td>Disk</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td>0 ms</td>
+<td>ping 不通，跳過遠端認證類檢查</td>
+</tr>
+<tr>
+<td>SYSVOL</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td>0 ms</td>
+<td>ping 不通，跳過遠端認證類檢查</td>
+</tr>
+<tr>
+<td>NETLOGON</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td>0 ms</td>
+<td>ping 不通，跳過遠端認證類檢查</td>
+</tr>
+<tr>
+<td>EventErrors</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td>0 ms</td>
+<td>ping 不通，跳過遠端認證類檢查</td>
+</tr>
+<tr>
+<td>SecurityWatchlist</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td>0 ms</td>
+<td>ping 不通，跳過遠端認證類檢查</td>
+</tr>
+<tr>
+<td>ReplicationFailures</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td>0 ms</td>
+<td>ping 不通，跳過遠端認證類檢查</td>
+</tr>
+<tr>
+<td>ReplicationLag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td>0 ms</td>
+<td>ping 不通，跳過遠端認證類檢查</td>
+</tr>
+<tr>
+<td>DCDiag</td>
+<td><span style="display:inline-block;padding:2px 8px;border-radius:3px;background:#c62828;color:#fff;font-weight:600;font-size:12px;">嚴重</span></td>
+<td>0 ms</td>
+<td>ping 不通，跳過遠端認證類檢查</td>
+</tr>
+</table>
+</div></details>
+<p class="muted" style="margin-top:32px;">由 ADmonitor 自動產生 — 設定檔: <code>Config\settings.json</code></p>
+</div></body></html>

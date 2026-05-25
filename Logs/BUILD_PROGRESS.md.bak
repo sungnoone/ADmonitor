@@ -1,0 +1,93 @@
+# ADmonitor 實作進度紀錄
+
+每完成一個 milestone 加一行：`[YYYY-MM-DD HH:mm] M{n} done — <短描述>`。
+中斷後接續開發時，讀這份檔案即可知道做到哪、下一步是什麼。
+
+## Milestone 清單
+
+| Milestone | 內容 | 完成判定 |
+|---|---|---|
+| **M1** | 骨架建立：建資料夾、寫 `Config/servers.csv`、`Config/settings.example.json`、`CLAUDE.md`、`docs/PLAN.md`（從 user-profile 計畫檔同步）、`Logs/BUILD_PROGRESS.md` | 結構齊全；新機器拷貝整包即可接續 |
+| **M2** | `Modules\ADHealthCheck.psm1` 函式骨架（每函式回 stub object）+ 私用 helper（DCOM CIM session 建立、PSCredential 包裝） | 模組可 import，呼叫 stub 不報錯 |
+| **M3** | 連通性與基本檢查實作：Ping / Ports / DNS / LDAP / LDAPS / 時間偏移 | 對單台 DC 執行回正確結果 |
+| **M4** | WMI/事件 log 檢查：服務、磁碟、SYSVOL/NETLOGON、3 個 log + Security watchlist | 同上 |
+| **M5** | RSAT 檢查：`Get-ADReplicationFailure`、`Get-ADReplicationPartnerMetadata`、`Invoke-DCDiag` | 同上 |
+| **M6** | `Modules\ReportBuilder.psm1` HTML 渲染 + `Modules\MailSender.psm1` 寄信（含 TLS 1.2 強制） | 跑一次主程式產出 HTML、收到測試信 |
+| **M7** | `Invoke-ADHealthCheck.ps1` 主流程整合 + transcript log + 保留期清理 | 全流程 end-to-end OK |
+| **M8** | `Setup.ps1` + `Install-Schedule.ps1` + `Uninstall-Schedule.ps1` + `Test-Configuration.ps1` | Win11 上跑 Setup → 排程出現於工作排程器 → 手動觸發 → 收信 |
+| **M9** | `README.md` 撰寫 + 自我檢查跑 Read-Only grep + 9 台 DC 全掃驗收 | 報告產出無錯、grep 命中 0 |
+
+## 進度記錄（時序）
+
+### 2026-04-30 — M1~M7 初版骨架
+- `[17:54] M1 done` — 建立 Config/servers.csv、settings.json、settings.example.json、CLAUDE.md、docs/PLAN.md、Logs/BUILD_PROGRESS.md；資料夾結構齊全
+- `[17:58] M2 done` — Modules/ADHealthCheck.psm1 函式骨架（20 個 export），含 New-CheckResult/Invoke-Timed/New-AdmCredential/New-AdmCimSession helper，Invoke-DCFullCheck 串接 15 項檢查；模組以 UTF-8 BOM 編碼可正常 import
+- `[18:05] M3 done` — Test-DCConnectivity / Test-DCPorts / Test-DCDns / Test-DCLdapBind / Test-DCLdapsBind / Get-DCTimeSkew；無法到達 IP 煙霧測試各回 CRIT
+- `[18:08] M4 done` — Get-DCServices / Get-DCDiskSpace / Test-DCSysvolShare / Test-DCNetlogonShare / Get-DCEventErrors / Get-DCSecurityWatchlist；磁碟檢查改「全部固定磁碟」避開 Invoke-CimMethod
+- `[18:10] M5 done` — Get-DCReplicationFailures / Get-DCReplicationPartnerMetadata / Invoke-DCDiag；DCDiag 指令為 $Script:DCDIAG_TESTS 寫死常數，永不含 /fix；ActiveDirectory module lazy load
+- `[18:18] M6 done` — Modules/ReportBuilder.psm1（New-HtmlReport / New-MailSubject / Get-OverallStatus）+ Modules/MailSender.psm1（Send-AdMonitorMail 強制 TLS 1.2/1.3）；mock smoke test 產出 HTML
+- `[18:31] M7 done (初版)` — Invoke-ADHealthCheck.ps1 主流程：讀 config、Start/Stop-Transcript、逐台序列掃描、產 HTML、寄信、清理過期檔；對不可達 IP 的高雄 DCKS5 跑通 end-to-end，exit 0
+
+### 2026-05-04 — M8/M9 + 實機驗證 + 多輪 debug
+- `[09:00] M8 done` — Setup.ps1（環境預檢 + RSAT 自動安裝 + ACL 鎖定 + 註冊排程；含 -PreCheckOnly）、Install-Schedule.ps1（New-ScheduledTask SYSTEM、AllowStartIfOnBatteries、ExecutionTimeLimit 1h）、Uninstall-Schedule.ps1、Test-Configuration.ps1（pre-flight 全套）；四腳本 ParseFile 全通過，Setup -PreCheckOnly 實測正確識別 admin 缺權
+- `[09:10] M9 done (初版)` — README.md（部署指南、設定欄位、健康檢查、Read-Only 鐵則、疑難排解、跨機接續）；docs/PLAN.md 同步入專案；Read-Only 自我檢查 0 命中（精準規則：`(?-i)\b(Set|New|...)-AD[A-Z]|...|dcdiag.*?/fix\b`）；3 模組 import OK（AD=20 / Report=3 / Mail=1）
+- `[11:20] 實機測試發現三項 hardening`（已修並反映於 README）：
+    1. DC 啟用 SMB SPN target name validation：IP 連 `\\IP\SYSVOL` 被拒「存取被拒」，必須 FQDN
+    2. DC 啟用 LDAP server signing requirements (KB5005413)：bind 沒開 Signing/Sealing 回「認證無效」誤導訊息
+    3. NetworkCredential 給 SSPI 時 `'hanlin\admonitor'` 整個塞會被誤判，要拆成 `('admonitor', pass, 'hanlin')`
+
+  對應修正：servers.csv 加 Fqdn 欄、認證類查詢全改 FQDN、純網路檢查留 IP；`New-LdapConnectionInternal` 非 SSL 開 Signing=Sealing；`Invoke-DCFullCheck` 從 Name+DnsName 推導 Fqdn 作 fallback
+- `[14:30] M7 補完 + 多輪 debug 收尾` — 9 台 DC 真實 scan + 寄真信通過。debug 清單：
+    - FQDN/IP 對 SMB/LDAP 認證的影響（同 11:20 三項）
+    - `ConvertTo-HashtableInternal` 對 string 誤判為 PSCustomObject（`-is [pscustomobject]` 對字串也 true，遞迴成 `@{Length=20}`）
+    - `@(string).Count` 取到 String.Length（用 List + unary `,` 包裝解決）
+    - `Send-MailMessage` 對 `"DisplayName" <email>` 解析失敗（改純 email From）
+    - `Get-ADReplicationFailure` 用 `-EnumeratingServer`（無 n），`Get-ADReplicationPartnerMetadata` 用 `-EnumerationServer`（有 n），兩者都不接受 `-Server`
+    - `ReplicationFailure.FailureCount=0` 是 AD 殘留，須過濾才不誤報 CRIT
+    - 函式內 `$args` shadow PowerShell automatic 變數，改名 `$dcdiagArgs`
+    - `SecurityWatchlist` 改 `EnableSecurityWatchlist: false` 可開關（預設關，遠端掃 Security log 24h 太慢）
+    - ping-fail-skip：ping 不通即跳過該台遠端認證類檢查（避免各自 5+ 分鐘 RPC timeout 累加）
+- `[15:50] 完整版（24h lookback + 9 台）跑通` — 端到端產出 78KB HTML、寄信成功、exit 0；結果 0 OK / 6 WARN / 1 CRIT / 2 UNKNOWN（細節見「真實 AD 異常」+「已知技術 debt」）
+- `[16:30+] 文件 cleanup` — 修 CLAUDE.md「連線用 IP」過時敘述、README.md servers.csv 欄位漏 Fqdn、docs/PLAN.md 內嵌 CLAUDE.md 範本、本檔重複 M7 條目與時序錯亂
+- `[17:00+] 修 DCDiag 1326 跨 DC 污染 bug + ADWS warning` — 多輪實機 debug：
+    1. 先試 PS 5.1 native exe argument escaping 假設（`Start-Process -ArgumentList`）→ 失敗
+    2. 再試 `cmd /c '...string...'` literal → **單台手動成功**（dcdiag 真的跑起來）
+    3. 但從主腳本同 process 跑仍失敗 → 隔離測試發現 **`Get-WinEvent -ComputerName -Credential` 會在主 PS process 留下 SSPI logon session 殘留**（Windows process token 層級，子進程繼承也會中），毒化後續 dcdiag.exe 內部 LDAP bind → 1326
+    4. 解法：把 `Get-WinEvent` 包進 `Start-Job` 子進程隔離（新 helper `Invoke-RemoteWinEventInternal`），主 process token 永遠乾淨
+    5. 順便發現 dcdiag parser 只認英文 `passed test`/`failed test`，zh-TW 主機跑出來是「通過測試」/「未通過測試」要兩種都認，且**先比 failed 後比 passed**（避免「通過測試」substring match 到「未通過測試」）
+    6. ADWS PSDrive warning：在 `Import-AdModuleInternal` 設 `$env:ADPS_LoadDefaultDrive='0'` + `-DisableNameChecking`
+- `[17:30] 完整版重跑驗證`：1326 出現次數 **0**、8 台 reachable DC dcdiag 全跑通、抓到 dcdiag Services test 對 DnsCache 的誤報（modern Windows 把 DnsCache 合併入 svchost share process，dcdiag 內建表停留在 Win 2008/2012 期 own process 預期）+ DCXZ4 真實 FsmoCheck 失敗；DCKS5 ping 不通跳過
+- `[18:00] DCDIAG_TESTS 移除 'Services'` — 確認 dcdiag Services 測試對 modern Windows DC 屬 false positive；Services Running 由本工具的 `Get-DCServices`（CIM Win32_Service）已正確涵蓋；保留 Connectivity / Advertising / FsmoCheck 三個 dcdiag 仍有獨特價值的測試。同步 PLAN.md / README.md
+- `[18:00] servers.csv` — 使用者實機修正：台南新樂廠 DCXZ1 (192.168.5.5) 改名為 DCLE（domain 內它原本就叫這個，是其他 DC 的複製 partner），解決 known debt #2 的 duplicate FQDN 問題
+- `[18:30] servers.csv typo 修正` — Name=DCLE 但 Fqdn 寫成 `DCXLE.hanlin.com.tw`（多一個 X）→ dcdiag DNS 解析失敗回 LDAP_SERVER_DOWN(81)。修為 `DCLE.hanlin.com.tw`
+- `[18:30] 最終驗證`：**3 OK / 5 WARN / 1 CRIT / 0 UNKNOWN**；1326 = 0、DCDiag UNKNOWN = 0、DNS 解析失敗 = 0。剩餘 WARN/CRIT 全是真實 AD/網路狀況（DCKS5 ping 不通 + RODC 無 LDAPS 憑證 + 部分 ReplicationLag）
+- `[18:35] 完整版（含寄信）端到端跑通` — 主旨 `[AD健康報告] 2026-05-04 嚴重 (3/9 OK)` 寄至 `wenjen@hanlin.com.tw`，第 1 次嘗試成功。dev 機驗收完成，剩下只待部署到 Win Server 2022 VM
+
+=== 全部 9 個 milestone 完成 ===
+
+**專案產出**：5 入口腳本（Invoke/Setup/Install-Schedule/Uninstall-Schedule/Test-Configuration）+ 3 模組（AD=20 export + 1 internal helper / Report=3 / Mail=1）+ 3 設定檔 + 4 文件（CLAUDE/README/PLAN/本檔）
+
+## 已知技術 debt（不阻擋驗收）
+
+1. ~~**DCDiag 對全部 9 台回 1326**~~ → **2026-05-04 17:30 已修**（見上方 17:00+ 條目）。根因不是 dcdiag 對 `@` 解析問題，是 `Get-WinEvent -Credential` 在主 PS process 留 SSPI logon session 殘留毒化後續 dcdiag。修法：`Get-WinEvent` 包 `Start-Job` 隔離 + dcdiag 排在 EventErrors 之前。
+
+2. ~~**同名不同 IP 的 DCXZ1（新忠廠 / 新樂廠）**~~ → **2026-05-04 18:00 已修**（servers.csv 新樂廠那台改名 DCLE — 它在 domain 內本來就叫這個）
+
+3. ~~**ADWS 預設 PSDrive warning**~~ → **2026-05-04 17:00 已修**（`Import-AdModuleInternal` 內設 `$env:ADPS_LoadDefaultDrive='0'`）
+
+4. **Start-Job 開銷**：每台 DC 的 EventErrors 跑在 PS 子進程內，每次 spawn 約 +1-2 sec，9 台總計 +10-15 sec。若日後改 PS 7+ 可換 `Start-ThreadJob`（同進程不同 thread）省這個開銷。
+
+## 真實 AD 異常（程式正確偵測到，IT 該處理）
+
+從 2026-05-04 18:35 最終完整跑（3 OK / 5 WARN / 1 CRIT）：
+- **DCKS5（高雄, 192.168.70.6）Ping 全失** → CRIT；從監控主機網段不可達。IT 處理路由 / 防火牆，或 servers.csv 暫設 `Enabled=false`
+- **複製延遲對 partner DCLE**：DCTP / DCTY / DCTJ2 / DCTJ4 對 DCLE 的 `LastReplicationSuccess` 偶發 100min+ → ReplicationLag WARN。建議先查 DCLE（192.168.5.5）是否複製異常
+- **多數 RODC LDAPS bind 失敗（636）**：DCTY / DCTJ2 / DCTJ4 RODC 「LDAP 伺服器無法使用」— RODC 預設沒裝 LDAPS 憑證。設計上 WARN 不擋整體；如要消除，IT 可發 LDAPS 憑證給每台 RODC
+- **歷史紀錄**：4/30 也曾偵測到 4625 登入失敗 73 筆、4776 NTLM 失敗 3343 筆（獨立資安事件，非工具問題）
+
+## 待 IT 操作
+
+1. ~~dev 機（Win11）跑 `.\Test-Configuration.ps1` 全掃驗收~~ → **2026-05-04 18:35 已完成**（含寄信端到端 OK）
+2. 建立 Win Server 2022 VM、拷貝整包過去、跑 `.\Setup.ps1`（需 admin） → 排程進入 daily 08:00 自動執行
+3. 第一個自動執行日早上確認 `wenjen@hanlin.com.tw` 收到 HTML 報告（dev 機 18:35 該封信可作為樣式預覽）
+4. 「真實 AD 異常」清單交 IT 排查（特別是高雄 DCKS5 不可達 + DCLE 複製延遲）

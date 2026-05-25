@@ -1,0 +1,65 @@
+{
+  "Domain": {
+    "DnsName": "hanlin.com.tw",
+    "QueryUser": "hanlin\\admonitor",
+    "QueryPassword": ""
+  },
+  "Mail": {
+    "SmtpServer": "smtp.gmail.com",
+    "SmtpPort": 587,
+    "UseStartTls": true,
+    "From": "L133@hanlin.com.tw",
+    "FromDisplayName": "AD Monitor",
+    "AppPassword": "",
+    "Recipients": ["wenjen@hanlin.com.tw"],
+    "Cc": [],
+    "SubjectTemplate": "[AD健康報告] {date} {overall} ({okCount}/{total} OK)"
+  },
+  "Schedule": {
+    "DailyTime": "08:00",
+    "TaskName": "ADMonitor_DailyHealthCheck",
+    "RunAsUser": "SYSTEM"
+  },
+  "Thresholds": {
+    "PingTimeoutMs": 1500,
+    "PortTimeoutMs": 3000,
+    "DiskFreeWarnPct": 20,
+    "DiskFreeCritPct": 10,
+    "TimeSkewWarnSec": 60,
+    "TimeSkewCritSec": 300,
+    "EventLogLookbackHours": 24,
+    "EventLogMaxItemsPerHost": 20,
+    "ReplicationLagWarnMinutes": 60,
+    "ReplicationLagCritMinutes": 1440,
+    "PerHostTimeoutSec": 60
+  },
+  "EventLogs": {
+    "ErrorLogs": [
+      "Directory Service",
+      "DNS Server",
+      "DFS Replication"
+    ],
+    "_enableSecurityWatchlistNote": "false=每日 AD 健康報告不掃 Security log（推薦預設值，省時且焦點清晰）；true=額外掃 Security log 中下方 watchlist 中的 Event ID，作為資安稽核補充",
+    "EnableSecurityWatchlist": false,
+    "SecurityWatchlist": [
+      { "Id": 4625, "Threshold": 20, "Description": "帳號登入失敗" },
+      { "Id": 4740, "Threshold": 1,  "Description": "帳號鎖定" },
+      { "Id": 4771, "Threshold": 20, "Description": "Kerberos 預先驗證失敗" },
+      { "Id": 4776, "Threshold": 20, "Description": "NTLM 認證失敗" },
+      { "Id": 4724, "Threshold": 1,  "Description": "嘗試重設他人密碼失敗" },
+      { "Id": 4727, "Threshold": 1,  "Description": "建立全域安全群組" },
+      { "Id": 4730, "Threshold": 1,  "Description": "刪除全域安全群組" },
+      { "Id": 4728, "Threshold": 1,  "Description": "成員加入全域安全群組" },
+      { "Id": 4729, "Threshold": 1,  "Description": "成員移出全域安全群組" },
+      { "Id": 4732, "Threshold": 1,  "Description": "成員加入本機群組" },
+      { "Id": 4733, "Threshold": 1,  "Description": "成員移出本機群組" }
+    ]
+  },
+  "Reporting": {
+    "ArchiveReports": true,
+    "ReportRetentionDays": 60,
+    "LogRetentionDays": 30,
+    "Language": "zh-TW",
+    "AlwaysSendMail": true
+  }
+}
